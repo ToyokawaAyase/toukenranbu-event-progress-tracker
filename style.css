@@ -1,0 +1,92 @@
+/* =========================================================
+   02B 設計 SSOT：全站共用樣式
+   - 各頁只在自己的 <style> 設定 :root 主題色（--header 等）與該頁專用元件
+   - 規則：圓角 6～10px、1px 淺灰邊框、淺色底卡片；進度條白字不加陰影；
+     不用霓虹、毛玻璃、漸層光暈；動畫只用 .2～.25s 的淡入／位移
+   - 字級：以黃金比例 φ≈1.618 為基準，每階相差 φ 的 1/4～1/2 次方，全站只用這 6 階
+   - 和風點綴：標題明朝體、金色細線、菱形標記、米色底＋白色細線麻葉紋（三角格＋每格中心連三頂點）（皆為傳統紋樣，不使用遊戲素材）
+   ========================================================= */
+:root{
+  --fs-xs:.786rem;   /* 12.6px：標籤、角標、頁尾 */
+  --fs-sm:.887rem;   /* 14.2px：說明文字、按鈕、清單 */
+  --fs-base:1rem;    /* 16px：內文、主要數值說明 */
+  --fs-md:1.272rem;  /* 20.4px：頁面標題、卡片標題（√φ） */
+  --fs-lg:1.618rem;  /* 25.9px：手機版首頁大標與大數字（φ） */
+  --fs-xl:2.058rem;  /* 32.9px：首頁大標、計數大數字（φ^1.5） */
+  --gold:#c9a45c;
+  --serif:"HomeSerif","Noto Serif TC","Source Han Serif TC","Yu Mincho","Hiragino Mincho ProN","PMingLiU",serif;
+}
+*{box-sizing:border-box;}
+body{font-family:"Noto Sans TC","Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.5;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='58.89'%20height='102'%20viewBox='0%200%2058.89%20102'%3E%3Cpath%20fill='none'%20stroke='%23f2ece1'%20stroke-width='.6'%20d='M29.44,0.00L58.89,17.00L58.89,51.00L29.44,68.00L0.00,51.00L-0.00,17.00ZM29.44,34.00L29.44,0.00M39.26,17.00L29.44,34.00M39.26,17.00L29.44,0.00M39.26,17.00L58.89,17.00M29.44,34.00L58.89,17.00M49.07,34.00L29.44,34.00M49.07,34.00L58.89,17.00M49.07,34.00L58.89,51.00M29.44,34.00L58.89,51.00M39.26,51.00L29.44,34.00M39.26,51.00L58.89,51.00M39.26,51.00L29.44,68.00M29.44,34.00L29.44,68.00M19.63,51.00L29.44,34.00M19.63,51.00L29.44,68.00M19.63,51.00L0.00,51.00M29.44,34.00L0.00,51.00M9.81,34.00L29.44,34.00M9.81,34.00L0.00,51.00M9.81,34.00L-0.00,17.00M29.44,34.00L-0.00,17.00M19.63,17.00L29.44,34.00M19.63,17.00L-0.00,17.00M19.63,17.00L29.44,0.00M0.00,51.00L29.44,68.00L29.44,102.00L0.00,119.00L-29.44,102.00L-29.44,68.00ZM0.00,85.00L0.00,51.00M9.81,68.00L0.00,85.00M9.81,68.00L0.00,51.00M9.81,68.00L29.44,68.00M0.00,85.00L29.44,68.00M19.63,85.00L0.00,85.00M19.63,85.00L29.44,68.00M19.63,85.00L29.44,102.00M0.00,85.00L29.44,102.00M9.81,102.00L0.00,85.00M9.81,102.00L29.44,102.00M9.81,102.00L0.00,119.00M0.00,85.00L0.00,119.00M-9.81,102.00L0.00,85.00M-9.81,102.00L0.00,119.00M-9.81,102.00L-29.44,102.00M0.00,85.00L-29.44,102.00M-19.63,85.00L0.00,85.00M-19.63,85.00L-29.44,102.00M-19.63,85.00L-29.44,68.00M0.00,85.00L-29.44,68.00M-9.81,68.00L0.00,85.00M-9.81,68.00L-29.44,68.00M-9.81,68.00L0.00,51.00M58.89,51.00L88.33,68.00L88.33,102.00L58.89,119.00L29.44,102.00L29.44,68.00ZM58.89,85.00L58.89,51.00M68.70,68.00L58.89,85.00M68.70,68.00L58.89,51.00M68.70,68.00L88.33,68.00M58.89,85.00L88.33,68.00M78.52,85.00L58.89,85.00M78.52,85.00L88.33,68.00M78.52,85.00L88.33,102.00M58.89,85.00L88.33,102.00M68.70,102.00L58.89,85.00M68.70,102.00L88.33,102.00M68.70,102.00L58.89,119.00M58.89,85.00L58.89,119.00M49.07,102.00L58.89,85.00M49.07,102.00L58.89,119.00M49.07,102.00L29.44,102.00M58.89,85.00L29.44,102.00M39.26,85.00L58.89,85.00M39.26,85.00L29.44,102.00M39.26,85.00L29.44,68.00M58.89,85.00L29.44,68.00M49.07,68.00L58.89,85.00M49.07,68.00L29.44,68.00M49.07,68.00L58.89,51.00M0.00,-51.00L29.44,-34.00L29.44,-0.00L0.00,17.00L-29.44,0.00L-29.44,-34.00ZM0.00,-17.00L0.00,-51.00M9.81,-34.00L0.00,-17.00M9.81,-34.00L0.00,-51.00M9.81,-34.00L29.44,-34.00M0.00,-17.00L29.44,-34.00M19.63,-17.00L0.00,-17.00M19.63,-17.00L29.44,-34.00M19.63,-17.00L29.44,-0.00M0.00,-17.00L29.44,-0.00M9.81,-0.00L0.00,-17.00M9.81,-0.00L29.44,-0.00M9.81,-0.00L0.00,17.00M0.00,-17.00L0.00,17.00M-9.81,0.00L0.00,-17.00M-9.81,0.00L0.00,17.00M-9.81,0.00L-29.44,0.00M0.00,-17.00L-29.44,0.00M-19.63,-17.00L0.00,-17.00M-19.63,-17.00L-29.44,0.00M-19.63,-17.00L-29.44,-34.00M0.00,-17.00L-29.44,-34.00M-9.81,-34.00L0.00,-17.00M-9.81,-34.00L-29.44,-34.00M-9.81,-34.00L0.00,-51.00M58.89,-51.00L88.33,-34.00L88.33,-0.00L58.89,17.00L29.44,0.00L29.44,-34.00ZM58.89,-17.00L58.89,-51.00M68.70,-34.00L58.89,-17.00M68.70,-34.00L58.89,-51.00M68.70,-34.00L88.33,-34.00M58.89,-17.00L88.33,-34.00M78.52,-17.00L58.89,-17.00M78.52,-17.00L88.33,-34.00M78.52,-17.00L88.33,-0.00M58.89,-17.00L88.33,-0.00M68.70,-0.00L58.89,-17.00M68.70,-0.00L88.33,-0.00M68.70,-0.00L58.89,17.00M58.89,-17.00L58.89,17.00M49.07,0.00L58.89,-17.00M49.07,0.00L58.89,17.00M49.07,0.00L29.44,0.00M58.89,-17.00L29.44,0.00M39.26,-17.00L58.89,-17.00M39.26,-17.00L29.44,0.00M39.26,-17.00L29.44,-34.00M58.89,-17.00L29.44,-34.00M49.07,-34.00L58.89,-17.00M49.07,-34.00L29.44,-34.00M49.07,-34.00L58.89,-51.00'/%3E%3C/svg%3E");}
+/* 和風點綴：只有首頁大標用明朝體、頁首金線、段落標題前加菱形與金色雙線 */
+/* 宋體只用在首頁大標與首頁卡片標題（.home-serif），其他頁一律黑體
+   fonts/noto-serif-tc-700-home.woff2：思源宋體 Bold（SIL OFL），只含首頁標題用字；新增首頁卡片時要重新產生，缺字會改用電腦內建宋體 */
+@font-face{font-family:"HomeSerif";src:url("fonts/noto-serif-tc-700-home.woff2?v=20261215") format("woff2");font-weight:700;font-display:swap;}
+.home-serif{font-family:var(--serif);font-weight:700;letter-spacing:.2em;}
+header{border-bottom:3px solid var(--gold);}
+.section-title{display:flex;align-items:center;gap:8px;box-shadow:0 2px 0 0 rgba(201,164,92,.55);}
+.section-title::before{content:"";width:8px;height:8px;flex-shrink:0;background:var(--header);transform:rotate(45deg);box-shadow:2px -2px 0 0 var(--gold);}
+.notes,.status-bar,.countdown-bar{line-height:1.618;}
+.wrap{max-width:1200px;margin:0 auto;}
+header{display:flex;align-items:center;justify-content:space-between;background:var(--header);color:#fff;padding:16px 20px;border-radius:10px 10px 0 0;flex-wrap:wrap;gap:8px;}
+header h1{font-size:var(--fs-md);margin:0;display:flex;align-items:center;gap:8px;}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:var(--fs-sm);flex-shrink:0;}
+.icon-btn:hover{background:rgba(255,255,255,.3);}
+.panel{background:var(--card);padding:16px 20px;border:1px solid #e1e6ea;border-top:none;}
+.nav-links{background:#fff;padding:8px 20px;font-size:var(--fs-sm);border-bottom:1px solid #e1e6ea;}
+.nav-links a{color:var(--header);text-decoration:none;margin-right:16px;}
+.nav-links a.current{font-weight:700;text-decoration:underline;}
+.nav-links a:hover{text-decoration:underline;}
+.section-title{margin-top:28px;font-size:var(--fs-base);font-weight:700;border-bottom:2px solid var(--header);padding-bottom:4px;}
+.notes{font-size:var(--fs-sm);color:var(--sub);margin-top:16px;line-height:1.7;}
+.counter-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
+.counter-controls button{border:1px solid #cbd6e0;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:var(--fs-sm);}
+.counter-controls button:hover{background:#e6edf3;}
+footer{font-size:var(--fs-xs);color:var(--sub);margin-top:20px;text-align:center;line-height:1.8;}
+.settings-panel{display:none;background:#fbfcfd;border:1px dashed #c7d0d8;border-radius:8px;padding:16px;margin-top:12px;font-size:var(--fs-sm);}
+.settings-panel.show{display:block;}
+.settings-panel button{margin-top:12px;border:none;background:var(--header);color:#fff;padding:8px 12px;border-radius:6px;cursor:pointer;margin-right:8px;}
+.danger-btn{background:#c0392b!important;}
+@media (max-width:600px){
+  body{padding:12px 12px 84px;}
+  header{padding:12px 16px;}
+  header h1{font-size:var(--fs-base);}
+  .panel{padding:12px 16px;}
+  .nav-links{padding:8px 16px;}
+  .nav-links a{margin-right:12px;display:inline-block;margin-bottom:4px;}
+  .counter-controls button{padding:8px 12px;font-size:var(--fs-sm);}
+  .settings-panel{padding:12px;}
+}
+
+/* ---------- 浮動提醒（寬螢幕電腦：左側浮動，可個別收合；手機、平板與未滿 1680px 的視窗：左下鈴鐺，點開逐條彈出） ---------- */
+.notice-stack{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999;pointer-events:none;}
+.exp-notice{position:relative;max-width:200px;background:#fff4e0;border:1px solid #e0a83c;border-left:4px solid #e0703c;border-radius:8px;padding:12px 14px;font-size:var(--fs-sm);line-height:1.6;color:#6b4a12;box-shadow:0 2px 8px rgba(0,0,0,.16);transition:transform .25s;pointer-events:auto;}
+.exp-notice strong{display:block;margin-bottom:4px;color:#b85c1a;}
+.exp-notice .exp-close{position:absolute;top:4px;right:6px;background:none;border:none;color:#6b4a12;cursor:pointer;font-size:var(--fs-sm);line-height:1;padding:2px;}
+.exp-notice.collapsed{transform:translateX(calc(-100% - 4px));border-right:8px solid #e0703c;cursor:pointer;}
+.exp-notice.collapsed .exp-close{display:none;}
+.exp-notice.important{border-left-color:#c0392b;background:#fdecea;border-color:#e8a39b;color:#5c1f18;}
+.exp-notice.important strong{color:#c0392b;}
+.exp-notice.important.collapsed{border-right-color:#c0392b;}
+.notice-fab,.notice-backdrop{display:none;}
+@media (max-width:1679px), (hover:none) and (pointer:coarse){
+  body{padding-bottom:84px;}
+  .notice-fab{position:fixed;left:14px;bottom:14px;z-index:1002;width:48px;height:48px;border:none;border-radius:50%;background:#e0703c;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.28);cursor:pointer;align-items:center;justify-content:center;padding:0;}
+  .notice-fab.has{display:flex;}
+  .notice-fab svg{width:24px;height:24px;}
+  .notice-fab .badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fff;color:#b85c1a;font-size:var(--fs-xs);font-weight:700;line-height:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+  .notice-fab.important .badge{background:#c0392b;color:#fff;}
+  body.notices-open .notice-fab{background:#b85c1a;}
+  .notice-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:1000;}
+  body.notices-open .notice-backdrop{display:block;}
+  .notice-stack{left:14px;right:14px;max-width:380px;top:auto;bottom:74px;transform:none;max-height:calc(100vh - 100px);overflow-y:auto;z-index:1001;gap:8px;visibility:hidden;pointer-events:none;}
+  body.notices-open .notice-stack{visibility:visible;pointer-events:auto;}
+  .notice-stack .exp-notice,.notice-stack .exp-notice.collapsed{max-width:none;border-right-width:1px;cursor:default;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;box-shadow:0 3px 12px rgba(0,0,0,.2);}
+  body.notices-open .notice-stack .exp-notice{opacity:1;transform:none;}
+  body.notices-open .notice-stack .exp-notice:nth-last-child(2){transition-delay:.04s;}
+  body.notices-open .notice-stack .exp-notice:nth-last-child(3){transition-delay:.08s;}
+  body.notices-open .notice-stack .exp-notice:nth-last-child(4){transition-delay:.12s;}
+  body.notices-open .notice-stack .exp-notice:nth-last-child(n+5){transition-delay:.16s;}
+  .notice-stack .exp-notice .exp-close{display:none;}
+}

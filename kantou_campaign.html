@@ -4,129 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鍛刀試算與入手記錄</title>
+<link rel="stylesheet" href="style.css?v=20261215">
 <style>
-:root{--header:#2b7a5f;--accent:#a6d9c4;--accent-text:#1d5140;--track:#e6ecf1;--warn:#e0703c;--card:#ffffff;--bg:#f5f7fa;--text:#2b2b2b;--sub:#6b7785;}
-*{box-sizing:border-box;}
-body{font-family:"Noto Sans TC","Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;}
-.wrap{max-width:1200px;margin:0 auto;}
-header{display:flex;align-items:center;justify-content:space-between;background:var(--header);color:#fff;padding:16px 20px;border-radius:10px 10px 0 0;flex-wrap:wrap;gap:8px;}
-header h1{font-size:1.25rem;margin:0;display:flex;align-items:center;gap:8px;}
-.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.9rem;flex-shrink:0;}
-.icon-btn:hover{background:rgba(255,255,255,.3);}
-.panel{background:var(--card);padding:16px 20px;border:1px solid #e1e6ea;border-top:none;}
-.status-bar{background:#fff7e6;padding:12px 20px;font-size:.88rem;border-left:4px solid #e0a83c;}
-.inline-help{background:#f0cd85;border:none;color:#6b4a12;border-radius:50%;width:20px;height:20px;font-size:.72rem;cursor:pointer;flex-shrink:0;line-height:1;}
+:root{--header:#2b7a5f;--accent:#a6d9c4;--accent-text:#1d5140;--track:#e6ecf1;--warn:#e0703c;--card:#ffffff;--bg:#fdfbf7;--text:#2b2b2b;--sub:#6b7785;}
+.status-bar{background:#fff7e6;padding:12px 20px;font-size:var(--fs-sm);border-left:4px solid #e0a83c;}
+.inline-help{background:#f0cd85;border:none;color:#6b4a12;border-radius:50%;width:20px;height:20px;font-size:var(--fs-xs);cursor:pointer;flex-shrink:0;line-height:1;}
 .inline-help:hover{background:#e6bb64;}
-.nav-links{background:#fff;padding:8px 20px;font-size:.8rem;border-bottom:1px solid #e1e6ea;}
-.nav-links a{color:var(--header);text-decoration:none;margin-right:16px;}
-.nav-links a.current{font-weight:700;text-decoration:underline;}
-.nav-links a:hover{text-decoration:underline;}
 .counters{display:flex;gap:16px;flex-wrap:wrap;}
-.resource-item{flex:1;min-width:280px;background:#f7f8fa;border-radius:10px;padding:16px 16px;font-size:.85rem;display:flex;flex-direction:column;}
-.resource-item .res-label{color:var(--sub);font-size:.8rem;}
-.resource-item strong{display:block;font-size:1.15rem;color:var(--header);}
-.today-badge{display:inline-block;font-size:.68rem;font-weight:600;background:#e0f2e9;color:#1d5140;border-radius:10px;padding:4px 8px;margin-left:8px;vertical-align:middle;}
-.counter-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
-.counter-controls button{border:1px solid #cbd6e0;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:.8rem;}
-.counter-controls button:hover{background:#e6edf3;}
+.resource-item{flex:1;min-width:280px;background:#f7f8fa;border-radius:10px;padding:16px 16px;font-size:var(--fs-sm);display:flex;flex-direction:column;}
+.resource-item .res-label{color:var(--sub);font-size:var(--fs-sm);}
+.resource-item strong{display:block;font-size:var(--fs-md);color:var(--header);}
+.today-badge{display:inline-block;font-size:var(--fs-xs);font-weight:600;background:#e0f2e9;color:#1d5140;border-radius:10px;padding:4px 8px;margin-left:8px;vertical-align:middle;}
 .mat-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;}
-.mat-input-grid label{font-size:.78rem;color:var(--sub);display:flex;flex-direction:column;gap:4px;min-width:0;}
-.mat-input-grid input{padding:4px 8px;border:1px solid #cbd6e0;border-radius:6px;font-size:.95rem;color:var(--header);font-weight:700;width:100%;min-width:0;box-sizing:border-box;}
+.mat-input-grid label{font-size:var(--fs-sm);color:var(--sub);display:flex;flex-direction:column;gap:4px;min-width:0;}
+.mat-input-grid input{padding:4px 8px;border:1px solid #cbd6e0;border-radius:6px;font-size:var(--fs-base);color:var(--header);font-weight:700;width:100%;min-width:0;box-sizing:border-box;}
 .mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;}
-.mat-grid div{font-size:.85rem;}
-.mat-grid strong{font-size:.95rem;color:var(--header);}
+.mat-grid div{font-size:var(--fs-sm);}
+.mat-grid strong{font-size:var(--fs-base);color:var(--header);}
 .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
-.preset-row button{border:1px solid var(--accent);background:#eef7f2;color:var(--accent-text);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:.76rem;}
+.preset-row button{border:1px solid var(--accent);background:#eef7f2;color:var(--accent-text);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:var(--fs-xs);}
 .preset-row button:hover{background:var(--accent);}
-.notes{font-size:.78rem;color:var(--sub);margin-top:16px;line-height:1.7;}
 .char-list{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;}
 .char-item{flex:1;min-width:150px;background:#f7f8fa;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none;border:2px solid transparent;}
 .char-item.got{border-color:var(--header);background:#eef7f2;}
-.char-item .name{font-size:.95rem;font-weight:600;}
-.char-item .mark{font-size:.8rem;color:var(--sub);}
+.char-item .name{font-size:var(--fs-base);font-weight:600;}
+.char-item .mark{font-size:var(--fs-sm);color:var(--sub);}
 .char-item.got .mark{color:var(--header);font-weight:700;}
-.section-title{margin-top:28px;font-size:.98rem;font-weight:700;border-bottom:2px solid var(--header);padding-bottom:4px;}
-.cat-title{font-size:.85rem;font-weight:700;color:var(--header);margin-top:16px;}
-footer{font-size:.72rem;color:var(--sub);margin-top:20px;text-align:center;line-height:1.8;}
-.settings-panel{display:none;background:#fbfcfd;border:1px dashed #c7d0d8;border-radius:8px;padding:16px;margin-top:12px;font-size:.82rem;}
-.settings-panel.show{display:block;}
-.settings-panel button{margin-top:12px;border:none;background:var(--header);color:#fff;padding:8px 12px;border-radius:6px;cursor:pointer;margin-right:8px;}
-.danger-btn{background:#c0392b!important;}
-.range-table{font-size:.78rem;line-height:1.9;margin-top:8px;}
+.cat-title{font-size:var(--fs-sm);font-weight:700;color:var(--header);margin-top:16px;}
+.range-table{font-size:var(--fs-sm);line-height:1.9;margin-top:8px;}
 details{margin-top:20px;background:#fbfcfd;border:1px solid #e1e6ea;border-radius:8px;padding:4px 16px 16px;}
 details summary{cursor:pointer;font-weight:700;color:var(--header);padding:12px 0;}
 details[open] summary{border-bottom:1px solid #eef1f4;margin-bottom:12px;}
+
 @media (max-width:600px){
-  body{padding:12px;}
-  header{padding:12px 16px;}
-  header h1{font-size:1.05rem;}
-  .panel{padding:12px 16px;}
-  .nav-links{padding:8px 16px;}
-  .nav-links a{margin-right:12px;display:inline-block;margin-bottom:4px;}
-  .countdown-bar,.status-bar{padding:12px 16px;font-size:.82rem;}
+  .countdown-bar,.status-bar{padding:12px 16px;font-size:var(--fs-sm);}
   .counters{gap:12px;}
   .resource-item,.counter-card{min-width:100%;}
   .mat-input-grid{grid-template-columns:1fr 1fr;gap:8px;}
-  .counter-controls button{padding:8px 12px;font-size:.82rem;}
-  .preset-row button{font-size:.72rem;padding:4px 8px;}
+  .preset-row button{font-size:var(--fs-xs);padding:4px 8px;}
   .char-list{gap:8px;}
   .char-item{min-width:120px;}
-  .settings-panel{padding:12px;}
 }
-.notice-stack{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999;pointer-events:none;}
-.exp-notice{position:relative;max-width:200px;background:#fff4e0;border:1px solid #e0a83c;border-left:4px solid #e0703c;border-radius:8px;padding:12px 14px;font-size:.78rem;line-height:1.6;color:#6b4a12;box-shadow:0 2px 8px rgba(0,0,0,.16);}
-.exp-notice strong{display:block;margin-bottom:4px;color:#b85c1a;}
-.exp-notice .exp-close{position:absolute;top:4px;right:6px;background:none;border:none;color:#6b4a12;cursor:pointer;font-size:.85rem;line-height:1;padding:2px;}
-.exp-notice{transition:transform .25s;pointer-events:auto;}
-.exp-notice.collapsed{transform:translateX(calc(-100% - 4px));border-right:8px solid #e0703c;cursor:pointer;}
-.exp-notice.collapsed .exp-close{display:none;}
-.exp-notice.important{border-left-color:#c0392b;background:#fdecea;border-color:#e8a39b;color:#5c1f18;}
-.exp-notice.important strong{color:#c0392b;}
-.exp-notice.important.collapsed{border-right-color:#c0392b;}
-@media (max-width:600px){
-  .notice-stack{left:8px;right:8px;top:auto;bottom:8px;transform:none;}
-  .exp-notice{max-width:none;}
-  .exp-notice.collapsed{transform:translateX(calc(-100% + 4px));}
-}
+/* 手機版：提醒收進左下角鈴鐺圖示，點開後提醒一條條從圖示上方彈出 */
 </style>
-<script data-goatcounter="https://ayase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ayase.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="notice-stack" id="noticeStack">
-  <div class="exp-notice important" id="vpnNotice">
-    <button class="exp-close" id="vpnNoticeClose" title="收合">‹</button>
-    <strong>提醒：網頁版登入需使用VPN</strong>
-    網頁版登入進入遊戲時需使用VPN（可使用筑波大學VPN），進入遊戲後中斷VPN經實測不影響遊玩。手機App版（Android／iOS）據玩家回報目前不需VPN。實際以遊戲內狀況為準。
-  </div>
-  <div class="exp-notice" id="edoNotice">
-    <button class="exp-close" id="edoNoticeClose" title="收合">‹</button>
-    <strong>江戶城潛入調查 開寶箱期限</strong>
-    取得鍵已結束，開寶箱至12/2（三）04:59（JST），之後未使用的鍵會被刪除。
-  </div>
-  <div class="exp-notice" id="keishuNotice">
-    <button class="exp-close" id="keishuNoticeClose" title="收合">‹</button>
-    <strong>景趣「小雪・寒椿」再登場</strong>
-    未入手者可用小判8,000兌換，至12/4（五）12:59（JST）。
-  </div>
-  <div class="exp-notice" id="jleagueNotice">
-    <button class="exp-close" id="jleagueNoticeClose" title="收合">‹</button>
-    <strong>聯名 登入禮物</strong>
-    景趣×2領取至12/26（六）12:59（JST）。
-  </div>
-</div>
 <div class="wrap">
   <header>
     <h1>鍛刀試算與入手記錄 <button class="icon-btn" id="helpBtn" title="說明">?</button></h1>
     <button class="icon-btn" id="settingsBtn" title="設定">⚙</button>
   </header>
-  <div class="nav-links">
-    <a href="index.html">首頁</a>
-    <a href="hihou_hana.html">秘寶之里</a>
-    <a href="edojou_sennyuu.html">江戶城潛入調查</a>
-    <a href="kantou_campaign.html" class="current">鍛刀試算與入手記錄</a>
-    <a href="shugyou_priority.html">修行優先順序</a>
-    <a href="koujisen_kenzou.html">航時船建造</a>
-  </div>
+  <div class="nav-links" data-current="kantou_campaign.html"></div>
   <div class="panel">
     <div class="status-bar" id="limitedCampaignBar">期間限定鍛刀：目標角色「朝倉藤四郎」（短刀），鍛刀時間00:30:00，推薦配方All700（木炭／玉鋼／冷却材／砥石各700）。活動期間：2026年10月13日（週二）維護結束後～10月27日（週二）12:59（JST，日本標準時間）。</div>
     <div id="helpPanel" class="settings-panel">
@@ -158,7 +87,7 @@ details[open] summary{border-bottom:1px solid #eef1f4;margin-bottom:12px;}
           <button data-target="tries" data-delta="10">+10（十連）</button>
         </div>
 
-        <div style="display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--header);">每次鍛刀消耗量 <button class="inline-help" id="rangeHelpBtn" title="各刀種參考配比範圍">?</button></div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:12px;font-size:var(--fs-sm);font-weight:700;color:var(--header);">每次鍛刀消耗量 <button class="inline-help" id="rangeHelpBtn" title="各刀種參考配比範圍">?</button></div>
         <div id="rangePanel" class="settings-panel">
           <strong>各刀種參考配比範圍（木炭／玉鋼／冷却材／砥石）</strong>
           <div class="range-table">
@@ -201,17 +130,17 @@ details[open] summary{border-bottom:1px solid #eef1f4;margin-bottom:12px;}
 
     <div class="section-title">鍛刀時間對照表</div>
     <div style="margin-top:12px;">
-      <select id="timeSelect" style="padding:8px 12px;border:1px solid #cbd6e0;border-radius:6px;font-size:.9rem;"></select>
+      <select id="timeSelect" style="padding:8px 12px;border:1px solid #cbd6e0;border-radius:6px;font-size:var(--fs-sm);"></select>
     </div>
     <div class="char-list" id="timeResult" style="margin-top:12px;"></div>
 
     <details open>
-      <summary>對應時間 → 還沒入手的角色<span style="font-weight:400;font-size:.78rem;color:var(--sub);">（快速判斷值不值得用道具）</span></summary>
+      <summary>對應時間 → 還沒入手的角色<span style="font-weight:400;font-size:var(--fs-sm);color:var(--sub);">（快速判斷值不值得用道具）</span></summary>
       <div id="missingByTime" style="margin-top:8px;"></div>
     </details>
 
     <details id="fullCharDetails">
-      <summary>角色入手狀態<span style="font-weight:400;font-size:.78rem;color:var(--sub);">（點卡片切換已入手）</span></summary>
+      <summary>角色入手狀態<span style="font-weight:400;font-size:var(--fs-sm);color:var(--sub);">（點卡片切換已入手）</span></summary>
       <div id="fullCharList"></div>
     </details>
 
@@ -222,360 +151,10 @@ details[open] summary{border-bottom:1px solid #eef1f4;margin-bottom:12px;}
   </div>
 </div>
 
-<script>
-(function(){
-  const STORAGE_KEY = "kantouCampaignProgress_v1";
-  const DEFAULT_MAT = {tan:0, tama:0, rei:0, to:0};
-  // 期間限定鍛刀：期間內消耗量預設帶入All700，結束後自動隱藏活動提示與快選按鈕
-  const LIMITED_END = new Date("2026-10-27T12:59:00+09:00");
-  const LIMITED_MAT = {tan:700, tama:700, rei:700, to:700};
-  const isLimitedActive = ()=> new Date() <= LIMITED_END;
-
-  const RECIPE_TABLE = [
-    {cat:"短刀", rows:[
-      ["00:20:00",["今剣","後藤藤四郎","信濃藤四郎","前田藤四郎","秋田藤四郎","博多藤四郎","乱藤四郎","五虎退","薬研藤四郎","包丁藤四郎","愛染国俊","太鼓鐘貞宗","小夜左文字","不動行光","毛利藤四郎","太閤左文字"]],
-      ["00:30:00",["平野藤四郎","厚藤四郎","謙信景光","日向正宗","北谷菜切","朝倉藤四郎"]]
-    ]},
-    {cat:"脇差", rows:[
-      ["00:30:00",["肥前忠広"]],
-      ["00:35:00",["篭手切江"]],
-      ["00:40:00",["にっかり青江","鯰尾藤四郎","骨喰藤四郎","物吉貞宗","堀川国広","浦島虎徹","治金丸","泛塵"]]
-    ]},
-    {cat:"打刀", rows:[
-      ["01:25:00",["豊前江","桑名江","松井江","五月雨江","村雲江"]],
-      ["01:30:00",["鳴狐","亀甲貞宗","宗三左文字","加州清光","大和守安定","歌仙兼定","陸奥守吉行","山姥切国広","蜂須賀虎徹","南泉一文字"]],
-      ["02:20:00",["山姥切長義","南海太郎朝尊","水心子正秀","源清麿","地蔵行平"]],
-      ["02:30:00",["へし切長谷部"]],
-      ["03:00:00",["千子村正","和泉守兼定","長曾祢虎徹","大俱利伽羅","同田貫正国"]]
-    ]},
-    {cat:"太刀", rows:[
-      ["03:00:00",["ソハヤノツルキ","明石国行","燭台切光忠","山伏国広","獅子王","千代金丸"]],
-      ["03:10:00",["古今伝授の太刀"]],
-      ["03:20:00",["一期一振","鶯丸","大般若長光","小竜景光","江雪左文字","髭切","膝丸","鶴丸国永","小豆長光","日光一文字","姫鶴一文字"]],
-      ["03:50:00",["一文字則宗"]],
-      ["04:00:00",["三日月宗近","小狐丸","大典太光世","数珠丸恒次","鬼丸国綱","大包平","小烏丸","山鳥毛"]]
-    ]},
-    {cat:"大太刀", rows:[
-      ["02:30:00",["石切丸","太郎太刀","次郎太刀","祢々切丸"]],
-      ["03:00:00",["蛍丸"]]
-    ]},
-    {cat:"槍", rows:[
-      ["03:00:00",["蜻蛉切","日本号","御手杵","大千鳥十文字槍"]]
-    ]},
-    {cat:"薙刀", rows:[
-      ["05:00:00",["岩融","巴形薙刀","静形薙刀"]]
-    ]}
-  ];
-
-  const RECIPE_PRESETS = [
-    {label:"期間限定・朝倉藤四郎 All700", mat:LIMITED_MAT, limited:true},
-    {label:"短刀・高機率 60/60/60/60", mat:{tan:60,tama:60,rei:60,to:60}},
-    {label:"短刀・高效率 50/50/50/50", mat:{tan:50,tama:50,rei:50,to:50}},
-    {label:"脇差・高機率 150/450/150/150", mat:{tan:150,tama:450,rei:150,to:150}},
-    {label:"脇差・高效率 100/400/100/100", mat:{tan:100,tama:400,rei:100,to:100}},
-    {label:"打刀・高機率 100/400/200/50", mat:{tan:100,tama:400,rei:200,to:50}},
-    {label:"大太刀・高機率 700/850/550/250", mat:{tan:700,tama:850,rei:550,to:250}},
-    {label:"大太刀・高效率 500/600/500/200", mat:{tan:500,tama:600,rei:500,to:200}},
-    {label:"槍・高機率 590/265/690/690", mat:{tan:590,tama:265,rei:690,to:690}},
-    {label:"槍・高效率 410/60/530/570", mat:{tan:410,tama:60,rei:530,to:570}},
-    {label:"薙刀・高機率 610/710/810/810", mat:{tan:610,tama:710,rei:810,to:810}}
-  ];
-
-  function allTimesSorted(){
-    const set = new Set();
-    RECIPE_TABLE.forEach(c=>c.rows.forEach(([t])=>set.add(t)));
-    return [...set].sort();
-  }
-
-  let state = load();
-  function load(){
-    const base = {tries:0, mat:Object.assign({},DEFAULT_MAT), got:{}, dayTrack:null};
-    try{
-      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      return {
-        tries: typeof raw.tries === "number" ? Math.max(0, raw.tries) : base.tries,
-        mat: Object.assign({}, base.mat, raw.mat || {}),
-        got: Object.assign({}, base.got, raw.got || {}),
-        dayTrack: raw.dayTrack || null
-      };
-    }catch(e){ return base; }
-  }
-  function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
-  function jstDateStr(d){ return d.toLocaleDateString("en-CA",{timeZone:"Asia/Tokyo"}); }
-
-  function charToggle(name){
-    const got = !!state.got[name];
-    return `<span class="name">${name}</span><span class="mark">${got?"已入手":"未入手"}</span>`;
-  }
-  function makeCharCard(name){
-    const got = !!state.got[name];
-    const card = document.createElement("div");
-    card.className = "char-item" + (got ? " got" : "");
-    card.innerHTML = charToggle(name);
-    card.addEventListener("click", ()=>{
-      state.got[name] = !state.got[name];
-      save(); renderTimeResult(); renderFullCharList(); renderMissingByTime();
-    });
-    return card;
-  }
-
-  function renderTimeSelect(){
-    const sel = document.getElementById("timeSelect");
-    if(sel.options.length) return;
-    allTimesSorted().forEach(t=>{
-      const opt = document.createElement("option");
-      opt.value = t; opt.textContent = t.slice(0,5);
-      sel.appendChild(opt);
-    });
-    sel.addEventListener("change", renderTimeResult);
-  }
-
-  function renderTimeResult(){
-    const t = document.getElementById("timeSelect").value;
-    const el = document.getElementById("timeResult");
-    el.innerHTML = "";
-    RECIPE_TABLE.forEach(({cat, rows})=>{
-      const row = rows.find(r=>r[0]===t);
-      if(!row) return;
-      const label = document.createElement("div");
-      label.style.cssText = "flex-basis:100%;font-size:.78rem;color:var(--sub);margin-top:8px;";
-      label.textContent = cat + "：";
-      el.appendChild(label);
-      row[1].forEach(name=> el.appendChild(makeCharCard(name)));
-    });
-    if(!el.children.length){
-      el.innerHTML = "<div class='notes'>這個時間目前沒有對照到的角色資料。</div>";
-    }
-  }
-
-  function renderFullCharList(){
-    const el = document.getElementById("fullCharList");
-    el.innerHTML = "";
-    RECIPE_TABLE.forEach(({cat, rows})=>{
-      const title = document.createElement("div");
-      title.className = "cat-title";
-      title.textContent = cat;
-      el.appendChild(title);
-      const list = document.createElement("div");
-      list.className = "char-list";
-      const names = [...new Set(rows.flatMap(r=>r[1]))];
-      names.forEach(name=> list.appendChild(makeCharCard(name)));
-      el.appendChild(list);
-    });
-  }
-
-  function renderMissingByTime(){
-    const el = document.getElementById("missingByTime");
-    el.innerHTML = "";
-    const byTime = {};
-    RECIPE_TABLE.forEach(({cat, rows})=>{
-      rows.forEach(([t, names])=>{
-        names.forEach(name=>{
-          if(state.got[name]) return;
-          if(!byTime[t]) byTime[t] = [];
-          byTime[t].push(cat+"："+name);
-        });
-      });
-    });
-    const times = Object.keys(byTime).sort((a,b)=>{
-      const diff = byTime[a].length - byTime[b].length;
-      return diff !== 0 ? diff : a.localeCompare(b);
-    });
-    if(!times.length){
-      el.innerHTML = "<div class='notes'>目前標記的角色都已入手，或還沒開始勾選下方清單。</div>";
-      return;
-    }
-    times.forEach(t=>{
-      const row = document.createElement("div");
-      row.style.cssText = "background:#eef7f2;border-left:4px solid var(--header);border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:.88rem;";
-      const count = byTime[t].length;
-      row.innerHTML = `<strong>${t.slice(0,5)}</strong>　<span style="color:var(--sub);font-size:.78rem;">（${count}隻可能）</span>　${byTime[t].join("、")}`;
-      el.appendChild(row);
-    });
-  }
-
-  function renderPresetRow(){
-    const el = document.getElementById("presetRow");
-    el.innerHTML = "";
-    RECIPE_PRESETS.forEach(p=>{
-      if(p.limited && !isLimitedActive()) return;
-      const btn = document.createElement("button");
-      btn.textContent = p.label;
-      btn.addEventListener("click", ()=>{
-        state.mat = Object.assign({}, p.mat);
-        save(); fillMatInputs(); renderCounters();
-      });
-      el.appendChild(btn);
-    });
-  }
-
-  function renderCounters(){
-    document.getElementById("triesValue").textContent = state.tries.toLocaleString()+" 次";
-    document.getElementById("matTan").textContent = (state.tries*state.mat.tan).toLocaleString();
-    document.getElementById("matTama").textContent = (state.tries*state.mat.tama).toLocaleString();
-    document.getElementById("matRei").textContent = (state.tries*state.mat.rei).toLocaleString();
-    document.getElementById("matTo").textContent = (state.tries*state.mat.to).toLocaleString();
-    document.getElementById("matFuda").textContent = state.tries.toLocaleString();
-
-    const today = jstDateStr(new Date());
-    if(!state.dayTrack || state.dayTrack.date !== today){
-      state.dayTrack = {date: today, start: state.tries};
-      save();
-    }
-    const todayGain = Math.max(0, state.tries - state.dayTrack.start);
-    document.getElementById("triesTodayBadge").textContent = "今日 +"+todayGain.toLocaleString();
-  }
-
-  function renderAll(){
-    renderCounters();
-    renderTimeSelect();
-    renderTimeResult();
-    renderFullCharList();
-    renderMissingByTime();
-    renderPresetRow();
-  }
-
-  document.querySelectorAll("[data-target]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const key = btn.dataset.target;
-      const delta = parseInt(btn.dataset.delta,10);
-      state[key] = Math.max(0, state[key] + delta);
-      save(); renderAll();
-    });
-  });
-  document.querySelectorAll("[data-add]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const key = btn.dataset.add;
-      const input = document.getElementById(key+"Manual");
-      const v = parseInt(input.value,10);
-      if(!isNaN(v)){
-        state[key] = Math.max(0, (state[key]||0)+v);
-        save(); renderAll();
-      }
-    });
-  });
-  document.querySelectorAll("[data-set-direct]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const key = btn.dataset.setDirect;
-      const input = document.getElementById(key+"Manual");
-      const v = parseInt(input.value,10);
-      if(!isNaN(v)){
-        state[key] = Math.max(v,0);
-        save(); renderAll();
-      }
-      input.value="";
-    });
-  });
-
-  document.getElementById("helpBtn").addEventListener("click", ()=>{
-    document.getElementById("helpPanel").classList.toggle("show");
-  });
-  document.getElementById("settingsBtn").addEventListener("click", ()=>{
-    document.getElementById("settingsPanel").classList.toggle("show");
-  });
-  document.getElementById("rangeHelpBtn").addEventListener("click", ()=>{
-    document.getElementById("rangePanel").classList.toggle("show");
-  });
-
-  if(isLimitedActive()){
-    // 還沒設定過消耗量（四欄皆0）時，期間內直接帶入All700
-    if(["tan","tama","rei","to"].every(k=>!state.mat[k])){ state.mat = Object.assign({}, LIMITED_MAT); save(); }
-  }else{
-    document.getElementById("limitedCampaignBar").style.display = "none";
-  }
-
-  function fillMatInputs(){
-    document.getElementById("matTanInput").value = state.mat.tan;
-    document.getElementById("matTamaInput").value = state.mat.tama;
-    document.getElementById("matReiInput").value = state.mat.rei;
-    document.getElementById("matToInput").value = state.mat.to;
-  }
-  fillMatInputs();
-
-  ["tan","tama","rei","to"].forEach(key=>{
-    const id = "mat"+key.charAt(0).toUpperCase()+key.slice(1)+"Input";
-    const input = document.getElementById(id);
-    const apply = ()=>{
-      const v = parseInt(input.value,10);
-      if(!isNaN(v) && v>=0){ state.mat[key] = v; save(); renderCounters(); }
-    };
-    input.addEventListener("change", apply);
-    input.addEventListener("keydown", e=>{ if(e.key==="Enter"){ apply(); input.blur(); } });
-  });
-
-  document.getElementById("resetProgress").addEventListener("click", ()=>{
-    if(confirm("確定要清空本頁的鍛刀次數／角色入手紀錄嗎？此動作無法復原。")){
-      state = {tries:0, mat:Object.assign({},DEFAULT_MAT), got:{}, dayTrack:null};
-      save(); renderAll(); fillMatInputs();
-      document.getElementById("fullCharDetails").open = true;
-    }
-  });
-
-  const hasAnyGot = Object.values(state.got).some(Boolean);
-  document.getElementById("fullCharDetails").open = !hasAnyGot;
-
-  renderAll();
-})();
-</script>
-<script>
-function setupNotice(opts){
-  var el = document.getElementById(opts.elId);
-  if(!el) return;
-  function checkExpiry(){
-    if(new Date() > opts.end){ el.style.display = "none"; return true; }
-    return false;
-  }
-  if(checkExpiry()) return;
-  function setCollapsed(c){
-    el.classList.toggle("collapsed", c);
-    try{ localStorage.setItem(opts.dismissKey, c ? "1" : "0"); }catch(e){}
-  }
-  try{
-    if(localStorage.getItem(opts.dismissKey) === "1"){
-      // 重新整理時直接套用收合狀態，不播放滑出動畫
-      el.style.transition = "none";
-      el.classList.add("collapsed");
-      void el.offsetWidth;
-      el.style.transition = "";
-    }
-  }catch(e){}
-  var closeBtn = document.getElementById(opts.closeBtnId);
-  if(closeBtn){
-    closeBtn.addEventListener("click", function(e){ e.stopPropagation(); setCollapsed(true); });
-  }
-  el.addEventListener("click", function(){
-    if(el.classList.contains("collapsed")) setCollapsed(false);
-  });
-  var timer = setInterval(function(){
-    if(checkExpiry()){ clearInterval(timer); }
-  }, 60000);
-}
-(function(){
-  setupNotice({
-    elId: "vpnNotice",
-    closeBtnId: "vpnNoticeClose",
-    end: new Date("9999-12-31T00:00:00+09:00"),
-    dismissKey: "vpnNoticeCollapsed"
-  });
-  setupNotice({
-    elId: "edoNotice",
-    closeBtnId: "edoNoticeClose",
-    end: new Date("2026-12-02T04:59:00+09:00"),
-    dismissKey: "edoBoxNoticeDismissed_20261202"
-  });
-  setupNotice({
-    elId: "keishuNotice",
-    closeBtnId: "keishuNoticeClose",
-    end: new Date("2026-12-04T12:59:00+09:00"),
-    dismissKey: "keishuShousetsuNoticeDismissed_20261204"
-  });
-  setupNotice({
-    elId: "jleagueNotice",
-    closeBtnId: "jleagueNoticeClose",
-    end: new Date("2026-12-26T12:59:00+09:00"),
-    dismissKey: "jleagueLoginNoticeDismissed_20261226"
-  });
-})();
-</script>
+<script src="js/data-site.js?v=20261215"></script>
+<script src="js/common.js?v=20261215"></script>
+<script src="js/data-swords.js?v=20261215"></script>
+<script src="js/data-kantou.js?v=20261215"></script>
+<script src="js/kantou.js?v=20261215"></script>
 </body>
 </html>
